@@ -5,4 +5,5 @@ build/
 .data/
 .env*
 !.env.example
+client_secret_*.json
 .DS_Store

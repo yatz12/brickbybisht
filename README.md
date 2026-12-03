@@ -9,44 +9,29 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:3000`. The public pages are `/` and `/privacy-policy`; the private inquiry inbox is at `/admin/inquiries`.
+Open `http://localhost:3000`. The public pages are `/` and `/privacy-policy`.
 
 ## Checks
-- The inquiry form sends submissions to `POST /api/inquiries` and stores them in `.data/inquiries.sqlite` using SQLite. Phone numbers accept common formatting but must contain 7-15 digits; this is validated in the browser and by the API. The local database file is excluded from source control. For deployment, use persistent storage or configure a hosted database; ephemeral serverless filesystems do not guarantee retention.
+
 ```bash
 npm run lint
 npm run typecheck
 ```
 
+The site has no CMS, analytics, database, or authentication. Inquiry responses are submitted directly to Google Forms and are not stored by this website. Update page content in `app/page.tsx`, `app/privacy-policy/page.tsx`, and shared styles in `app/globals.css`.
+
 ## Content and launch setup
 
 - `public/brick-by-bisht-logo.jpg` is the supplied brand image, copied without alteration. Replace it with an owner-provided transparent or alternate logo asset if one becomes available.
 - Home-page property cards and remote Unsplash photos are illustrative only, not live listings or verified claims. Replace them with approved property details and appropriately licensed imagery before launch.
-- No contact destination was supplied. The inquiry form validates submissions and stores them locally in SQLite, but does not forward messages to a contact destination; configure persistent storage and connect a verified destination before inviting inquiries. No contact details or social links are invented.
-- The privacy policy describes the current website form, SQLite storage, admin access, and configured third-party image service. Confirm the production hosting, data-retention, and legal requirements before launch; the policy does not supply unverified business contact details or jurisdiction.
+- The contact section embeds a Google Form using `GOOGLE_FORM_EMBED_URL`. Before launch, create and publish a form with **Name** (required), **Phone** (required), **Email** (optional), and **Message** (required), then set the variable to its responder URL before building/deploying the site. The site adds Google's `embedded=true` parameter automatically. If the variable is missing or invalid, the contact section displays an unavailable/setup message rather than a fake form.
+- The OAuth client secret JSON is not used by the public-site embed. Keep it private and out of source control; never put OAuth secrets in `NEXT_PUBLIC_*` variables.
+- The privacy policy is a draft with placeholders. The owner must confirm actual collection, usage, sharing, security, cookie, analytics, and legal practices, fill in the missing business details, and obtain appropriate legal review before launch.
 
 ## Configuration
 
-## Deploy to Render with brickbybisht.com
+The site has no inquiry backend, database, CMS, analytics, or authentication. Set `GOOGLE_FORM_EMBED_URL` in the build environment (or in a local `.env.local` file) before running `next build` to configure the public Google Form. Update page content in `app/page.tsx`, `app/privacy-policy/page.tsx`, and shared styles in `app/globals.css`.
 
-The repository includes a Render Blueprint in `render.yaml`. It creates a Node web service and mounts a persistent disk at `/var/data`, where the inquiry SQLite database is stored.
+## Deploy to Render
 
-1. Push this repository to GitHub, then in Render choose **New → Blueprint** and connect `yatz12/brickbybisht`.
-2. Before deploying, provide a strong, unique value for `ADMIN_PASSWORD` when prompted. Render generates `ADMIN_SESSION_SECRET` for the service.
-3. After the service is live, open its Render dashboard and add `brickbybisht.com` and `www.brickbybisht.com` under **Settings → Custom Domains**.
-4. At your domain's DNS provider, add the records Render displays for both hostnames. Wait for DNS propagation and Render's TLS certificate provisioning; use Render's domain status as confirmation that both DNS and HTTPS are ready.
-5. Test the public site, submit a test inquiry, and sign in at `https://brickbybisht.com/admin/inquiries`. Verify the submission appears in the inbox.
-
-The Render service uses a paid Starter instance because Render persistent disks are not available on its free web-service tier. Keep the disk attached: the SQLite database lives there. Do not remove or replace it without first backing up inquiry data.
-
-For local development, configure admin sign-in before using `/admin/inquiries`:
-
-```bash
-export ADMIN_PASSWORD='use-a-long-unique-password'
-export ADMIN_SESSION_SECRET="$(node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))")"
-npm run dev
-```
-
-Do not commit either secret to source control. The session secret must be at least 32 characters. The admin session expires after 12 hours. The inbox displays the latest 200 submissions.
-
-The site has no CMS or analytics. Update page content in `app/page.tsx`, `app/privacy-policy/page.tsx`, and shared styles in `app/globals.css`.
+The repository includes a Render Blueprint in `render.yaml`. Connect the repository as a Blueprint and provide `GOOGLE_FORM_EMBED_URL` when prompted. The form responses are handled by Google Forms; this website does not store them.

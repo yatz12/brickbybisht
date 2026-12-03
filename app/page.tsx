@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ContactForm } from "@/components/contact-form";
+import { GoogleFormEmbed } from "@/components/google-form-embed";
 import { OpportunityCarousel } from "@/components/opportunity-carousel";
 
 const opportunities = [
@@ -106,9 +106,10 @@ export default function HomePage() {
         <div className="contact-intro">
           <p className="eyebrow">GET IN TOUCH</p>
           <h2 id="contact-title">Let’s find your next step.</h2>
-          <p>Tell us a little about what you’re looking for.</p>
+          <p className="contact-description">Tell us a little about what you’re looking for. We’ll take it from there with personal guidance.</p>
+          <p className="contact-reassurance"><span aria-hidden="true">✓</span> NO-PRESSURE ENQUIRY · PERSONAL GUIDANCE</p>
         </div>
-        <ContactForm />
+        <GoogleFormEmbed />
       </section>
     </main>
   );
