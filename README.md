@@ -34,4 +34,8 @@ The site has no inquiry backend, database, CMS, analytics, or authentication. Se
 
 ## Deploy to Render
 
-The repository includes a Render Blueprint in `render.yaml`. Connect the repository as a Blueprint and provide `GOOGLE_FORM_EMBED_URL` when prompted. The form responses are handled by Google Forms; this website does not store them.
+The repository includes a Render Blueprint in `render.yaml` and a GitHub Actions deployment workflow. Connect the repository as a Blueprint and provide `GOOGLE_FORM_EMBED_URL` when prompted. The form responses are handled by Google Forms; this website does not store them.
+
+In the Render service settings, create a deploy hook. In the GitHub repository, add its URL as the `RENDER_DEPLOY_HOOK_URL` Actions secret under **Settings > Secrets and variables > Actions**. Pull requests run lint, type checks, and a production build; pushes to `main` run those checks and deploy to Render only when they pass. Render's independent auto-deploy is disabled by the Blueprint so deployments stay gated on these checks.
+
+Keep `GOOGLE_FORM_EMBED_URL` configured in Render's environment settings. It is not required for GitHub's validation build.

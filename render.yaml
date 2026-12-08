@@ -3,6 +3,7 @@ services:
     name: brick-by-bisht
     runtime: node
     plan: starter
+    autoDeployTrigger: 'off'
     buildCommand: npm ci && npm run build
     startCommand: npm run start
     healthCheckPath: /
