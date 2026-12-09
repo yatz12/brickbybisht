@@ -96,7 +96,7 @@ export default function HomePage() {
             alt="Sushmita Bisht, founder of Brick By Bisht"
             className="trust-founder-image"
             height={512}
-            src="/FounderBBB.webp"
+            src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/FounderBBB.webp`}
             width={512}
           />
         </div>

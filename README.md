@@ -32,10 +32,8 @@ The site has no CMS, analytics, database, or authentication. Inquiry responses a
 
 The site has no inquiry backend, database, CMS, analytics, or authentication. Set `GOOGLE_FORM_EMBED_URL` in the build environment (or in a local `.env.local` file) before running `next build` to configure the public Google Form. Update page content in `app/page.tsx`, `app/privacy-policy/page.tsx`, and shared styles in `app/globals.css`.
 
-## Deploy to Render
+## Deploy to GitHub Pages
 
-The repository includes a Render Blueprint in `render.yaml` and a GitHub Actions deployment workflow. Connect the repository as a Blueprint and provide `GOOGLE_FORM_EMBED_URL` when prompted. The form responses are handled by Google Forms; this website does not store them.
+In the repository settings, open **Pages** and set the source to **GitHub Actions**. Add a repository variable named `GOOGLE_FORM_EMBED_URL` under **Settings > Secrets and variables > Actions > Variables** and set it to the published Google Form responder URL. This URL is public form configuration, not a credential.
 
-In the Render service settings, create a deploy hook. In the GitHub repository, add its URL as the `RENDER_DEPLOY_HOOK_URL` Actions secret under **Settings > Secrets and variables > Actions**. Pull requests run lint, type checks, and a production build; pushes to `main` run those checks and deploy to Render only when they pass. Render's independent auto-deploy is disabled by the Blueprint so deployments stay gated on these checks.
-
-Keep `GOOGLE_FORM_EMBED_URL` configured in Render's environment settings. It is not required for GitHub's validation build.
+Pull requests run lint, type checks, and a static production build. Pushes to `main` run the same checks and publish the site to GitHub Pages at `https://yatz12.github.io/brickbybisht/`. No Render account, deploy hook, or secret is required for deployment.

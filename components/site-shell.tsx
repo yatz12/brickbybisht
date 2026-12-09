@@ -11,7 +11,7 @@ function Brand() {
         alt=""
         className="brand-mark"
         height={48}
-        src="/brick-by-bisht-logo.jpg"
+        src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/brick-by-bisht-logo.jpg`}
         width={48}
       />
       <span className="brand-name">BRICK <span>BY</span> BISHT</span>
